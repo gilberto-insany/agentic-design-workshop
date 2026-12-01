@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Design Boost//Agentic Design//PT-BR
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:agentic-design-20270120@designboost.workshop
+DTSTAMP:20261201T150000Z
+DTSTART:20270120T160000Z
+DTEND:20270120T203000Z
+SUMMARY:Agentic Design | Workshop Design Boost
+DESCRIPTION:Workshop sobre criação de landing pages com agentes de IA.
+END:VEVENT
+END:VCALENDAR
