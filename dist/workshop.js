@@ -340,3 +340,20 @@ setupBench(document.querySelector('[data-bench]'));
 setupPlayer(document.querySelector('[data-player]'));
 setupCaseTabs();
 setupTicket(document.querySelector('[data-ticket]'));
+
+const closingNumber = document.querySelector('[data-closing-number]');
+const closingRoll = closingNumber.querySelector('.closing-roll');
+const closingType = closingRoll.querySelector('span');
+function fitClosingNumber() {
+  const width = closingType.offsetWidth;
+  if (width) closingNumber.style.setProperty('--fit-number', String(closingRoll.clientWidth / width));
+}
+const closingSize = new ResizeObserver(fitClosingNumber);
+closingSize.observe(closingRoll);
+closingSize.observe(closingType);
+fitClosingNumber();
+const closingEntrance = observe(closingNumber, inView => {
+  if (!inView) return;
+  closingNumber.classList.add('is-in-view');
+  closingEntrance.disconnect();
+});

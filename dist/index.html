@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#0d0d0e">
+  <meta name="theme-color" content="#f8f7f3">
   <meta name="description" content="Workshop prático da Design Boost. Crie landing pages com agentes de IA, do briefing ao navegador. 20 de janeiro de 2027.">
   <title>Agentic Design · Workshop Design Boost</title>
   <link rel="icon" href="./assets/design.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./workshop.js"></script>
 </head>
@@ -40,7 +41,7 @@
     <main class="content" id="conteudo">
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <h2 id="hero-title">Crie com IA.<br>Assine o design.</h2>
+          <h2 id="hero-title"><span>Crie com IA.</span><em>Assine o design.</em></h2>
           <p>Dirija agentes para criar uma página inteira, dos assets ao código. Revise o resultado no navegador e leve um processo que dá para repetir.</p>
         </div>
 
@@ -75,9 +76,11 @@
         <a href="#palestrantes">Palestrantes</a>
       </nav>
 
-      <section class="section lesson dark" id="demonstracao" aria-labelledby="lesson-title">
-        <h2 id="lesson-title">Do prompt à página.</h2>
-        <p class="section-intro">Do primeiro comando à revisão no navegador. Assista à demonstração do fluxo que vamos praticar.</p>
+      <section class="section lesson" id="demonstracao" aria-labelledby="lesson-title">
+        <div class="section-heading">
+          <h2 id="lesson-title">Do prompt à página.</h2>
+          <p class="section-intro">Do primeiro comando à revisão no navegador. Assista à demonstração do fluxo que vamos praticar.</p>
+        </div>
         <div class="player" data-player>
           <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-player-title>Do prompt à página</span></div>
           <div class="player-backdrop">
@@ -101,9 +104,11 @@
         </div>
       </section>
 
-      <section class="section program dark" id="programacao" aria-labelledby="program-title">
-        <h2 id="program-title">Programação do workshop</h2>
-        <p class="section-intro">Comece 2027 construindo uma landing page e leve um processo que você pode repetir no próximo projeto.</p>
+      <section class="section program" id="programacao" aria-labelledby="program-title">
+        <div class="section-heading">
+          <h2 id="program-title">Programação do workshop</h2>
+          <p class="section-intro">Comece 2027 construindo uma landing page e leve um processo que você pode repetir no próximo projeto.</p>
+        </div>
         <div class="agenda">
           <article class="agenda-row small-row">
             <p class="time"><time datetime="2027-01-20T13:00:00-03:00">13h</time></p>
@@ -140,15 +145,17 @@
         </div>
       </section>
 
-      <section class="section market dark" aria-labelledby="market-title">
+      <section class="section market" aria-labelledby="market-title">
         <h2 id="market-title">Design mais perto do código.</h2>
         <p class="section-intro">Lá fora, empresas usam o título <strong>Design Engineer</strong> para profissionais que transitam entre direção visual, protótipos em código e produção. No workshop, você pratica esse jeito de trabalhar com agentes de IA, sem abrir mão das decisões que dão identidade à página.</p>
         <div class="source-links"><a href="https://jobs.ashbyhq.com/tldraw/fd20bbce-30d8-499a-92cb-7aca3f41b516/" target="_blank" rel="noopener noreferrer">O cargo na tldraw</a><a href="https://www.figma.com/blog/workflow-lab-moving-between-design-and-code-with-agents/" target="_blank" rel="noopener noreferrer">O fluxo na Figma</a></div>
       </section>
 
-      <section class="section cases dark" id="cases" aria-labelledby="cases-title">
-        <h2 id="cases-title">Cases de design com IA</h2>
-        <p class="section-intro">Explore a landing do workshop por dentro e veja como Breno Guerra dirigiu uma entrega de produto com Claude Code.</p>
+      <section class="section cases" id="cases" aria-labelledby="cases-title">
+        <div class="section-heading">
+          <h2 id="cases-title">Cases de design com IA</h2>
+          <p class="section-intro">Explore a landing do workshop por dentro e veja como Breno Guerra dirigiu uma entrega de produto com Claude Code.</p>
+        </div>
         <div class="case-browser">
           <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Agentic Design / Design Boost</span></div>
           <div class="case-tabs" role="tablist" aria-label="Etapas do case">
@@ -185,7 +192,7 @@
         </a>
       </section>
 
-      <section class="section speakers light" id="palestrantes" aria-labelledby="speakers-title">
+      <section class="section speakers" id="palestrantes" aria-labelledby="speakers-title">
         <h2 id="speakers-title">Quem conduz</h2>
         <div class="speaker-list">
           <article class="speaker-profile" id="gilberto">
@@ -210,8 +217,8 @@
         </div>
       </section>
 
-      <footer class="section footer dark" id="inscricao" aria-labelledby="ticket-title">
-        <h2 id="ticket-title">Dê um giro de 180° na sua carreira.</h2>
+      <section class="section registration" id="inscricao" aria-labelledby="ticket-title">
+        <h2 id="ticket-title">Ingresso para o workshop</h2>
         <p class="section-intro">Aprenda a levar suas decisões de design até uma página que funciona.</p>
         <div class="ticket" data-ticket>
           <div class="ticket-main">
@@ -226,11 +233,11 @@
             <span class="ticket-index">13H – 17H30 <span>· BRT</span></span>
             <div class="ticket-dial-frame">
               <svg class="ticket-dial" viewBox="0 0 280 280" aria-hidden="true">
-                <circle cx="140" cy="140" r="131" fill="#211a1d" stroke="#4b3d41" />
-                <circle cx="140" cy="140" r="108" fill="#181517" stroke="#41363a" />
-                <circle cx="140" cy="140" r="83" fill="none" stroke="#342925" />
+                <circle cx="140" cy="140" r="131" class="dial-face" />
+                <circle cx="140" cy="140" r="108" class="dial-ring" />
+                <circle cx="140" cy="140" r="83" class="dial-guide" />
                 <g data-dial-trail></g><g data-dial-wheel></g>
-                <circle cx="140" cy="140" r="55" fill="#0c0b0d" stroke="#382823" />
+                <circle cx="140" cy="140" r="55" class="dial-core" />
                 <text x="140" y="151" text-anchor="middle">180°</text>
               </svg>
               <span class="dial-marker" aria-hidden="true"></span>
@@ -239,10 +246,15 @@
           </div>
         </div>
         <p class="ticket-status">Inscrições em breve.</p>
-        <p class="footer-end">Um workshop da Design Boost.</p>
-      </footer>
+      </section>
 
     </main>
   </div>
+  <footer class="closing" id="giro" aria-labelledby="closing-title">
+    <h2 class="visually-hidden" id="closing-title">Dê um giro de 180° na sua carreira.</h2>
+    <div class="closing-caption" aria-hidden="true"><span>Dê um giro de</span><span>na sua carreira.</span></div>
+    <div class="closing-number" data-closing-number aria-hidden="true"><div class="closing-roll"><span>180°</span></div></div>
+    <div class="closing-footer"><span>Um workshop da Design Boost.</span><a href="#topo">Voltar ao início <span aria-hidden="true">↑</span></a></div>
+  </footer>
 </body>
 </html>
