@@ -1,6 +1,10 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { runInNewContext } from 'node:vm';
 import * as iso from './vendor/iso-kit.mjs';
+
+const kernel = readFileSync(new URL('./vendor/hairline/kernel.js', import.meta.url), 'utf8');
+const { rings, prism } = runInNewContext(kernel + '\nHL', {}, { timeout: 1000 });
 
 // A gantry plotter illustrates the three stops between a brief and a reviewed page.
 // Bed and feet, work tray, pin clamps, image plates, gantry uprights, square rails,
@@ -20,10 +24,16 @@ const plan = (x, y, w, d, r = 1) => ({ x, y, w, d, r });
 const line = (path, tone = 'lo', free) => iso.lineSvg(path, { tone, free });
 const outline = (p, z, tone = 'lo') => line(iso.planOutline(p, z, projection, 4), tone);
 const dots = (points, tone = 'mid', size = .72) => iso.dotsSvg(points.map(point => iso.iso(point, projection)), { tone, size });
-const solid = (p, z, h, tone = 'mid', accent = false) => iso.solidSvg(
-  iso.slabOf(p, z, h, projection, 4, h > 1 ? Math.min(1, h * .2) : 0),
-  { tone, lit: accent, crease: tone === 'lo' ? 'faint' : 'lo' },
-);
+// Draw rounded opaque solids with one silhouette and one inset crease.
+const project = (x, y, z) => iso.iso([x, y, z], projection);
+const [nearX, nearY] = iso.towardViewer(projection);
+const facesViewer = ({ nu, nv }) => nu * nearX + nv * nearY > 0;
+function solid(p, z, height, tone = 'mid') {
+  const inset = Math.min(1.3, p.w * .2, p.d * .2);
+  const [outer, inner] = rings(p.x, p.y, p.x + p.w, p.y + p.d, p.r, inset);
+  const { sil, crease } = prism(project, facesViewer, outer, inner, z, z + height);
+  return `<g><path class="plotter-shell" data-tone="${tone}" d="${sil}"/><path class="plotter-crease" d="${crease}"/></g>`;
+}
 
 function fasteners(p, z, inset, tone = 'mid') {
   return iso.corners(p, inset).map(([x, y]) =>
@@ -33,7 +43,6 @@ function fasteners(p, z, inset, tone = 'mid') {
 }
 
 const ground = [
-  `<path class="iso-halo" d="${iso.haloOf(bed, -15, 10, projection)}"/>`,
   ...iso.corners(bed, 16)
     .sort((a, b) => iso.depthOf([...a, 0], projection) - iso.depthOf([...b, 0], projection))
     .flatMap(([x, y]) => [
@@ -71,7 +80,7 @@ function drawStation(x, index) {
       : [[-21, 5, 15, 19], [-2, 5, 23, 4], [-2, 13, 20, 3], [-2, 19, 16, 5], [-21, 29, 42, 6]];
 
   marks.forEach(([dx, y, w, d], mark) => miniature.push(outline(plan(x + dx, y, w, d), 5.15, mark === 0 ? 'hi' : 'lo')));
-  miniature.push(outline(iso.insetPlan(panel, 1.8), 5.15, 'lit'));
+  miniature.push(outline(panel, 5.15, 'lit'));
   return iso.groupSvg(miniature, { class: 'plot-station', 'data-station': index });
 }
 paper.push(...stops.map(drawStation));
@@ -119,7 +128,7 @@ const carriage = [
   solid(plan(-8, -13, 16, 13, 1.4), 41, 12),
   solid(plan(-12, -16, 24, 16, 1.7), 53, 9),
   solid(plan(-17, -23, 34, 19, 1.8), 62, 5, 'hi'),
-  solid(carriageTop, 67, 12, 'hi', true),
+  solid(carriageTop, 67, 12, 'hi'),
   solid(iso.insetPlan(carriageTop, 2), 79, 2.4),
   outline(iso.insetPlan(carriageTop, 3), 81.4, 'hi'),
   fasteners(carriageTop, 81.4, 4, 'hi'),
@@ -137,7 +146,14 @@ const body = [
   ...console,
   iso.groupSvg(carriage, { 'data-carriage': '', transform: iso.translateAlong(projection, [stops[pose], 0, 0]) }),
 ];
-const svg = iso.figureSvg({ width, height, body, standalone: light ? 'light' : 'dark', label: 'Bancada de plotagem isométrica. O cabeçote percorre três estações sobre uma prancha de design.' });
+const svg = iso.figureSvg({ width, height, body, standalone: light ? 'light' : 'dark', label: 'Bancada de plotagem isométrica. O cabeçote percorre três estações sobre uma prancha de design.' }).replace('</style>', `
+.iso[data-theme="dark"]{--anatomy-paper:#171719;--anatomy-hi:#8d8589;--anatomy-mid:#716a6e;--anatomy-lo:#514b50;--anatomy-faint:#343136;--anatomy-lit:#e9a38e;--anatomy-weight:.6px}
+.plotter-shell,.plotter-crease{stroke-linejoin:round;stroke-linecap:round;stroke-width:.7px}
+.plotter-shell{fill:var(--anatomy-paper);stroke:var(--anatomy-mid)}
+.plotter-shell[data-tone="hi"]{stroke:var(--anatomy-hi)}
+.plotter-shell[data-tone="lo"]{stroke:var(--anatomy-lo)}
+.plotter-crease{fill:none;stroke:var(--anatomy-faint);stroke-width:.54px}
+</style>`);
 const proof = process.argv[process.argv.indexOf('--proof') + 1];
 if (process.argv.includes('--proof') && proof) {
   mkdirSync(proof, { recursive: true });
@@ -146,7 +162,10 @@ if (process.argv.includes('--proof') && proof) {
     body: iso.plateHtml({ fig: '01', title: 'Bancada de plotagem', hint: 'Cabeçote sobre a prancha', readout: `Estação ${pose + 1}/3`, body: svg }),
   }));
 } else {
-  const poster = svg.replace('</style>', '.iso{--anatomy-hi:#c0b2b9;--anatomy-mid:#817079;--anatomy-lo:#5b4b55;--anatomy-lit:#ff7e66;--anatomy-lit-top:#994e42;--anatomy-lit-shade:#44231f}</style>');
+  const poster = svg.replace('</style>', `
+.plot-station .iso-line[data-tone="lit"]{opacity:0}
+[data-station="0"] .iso-line[data-tone="lit"]{opacity:1}
+</style>`);
   writeFileSync(new URL('../dist/assets/plotter.svg', import.meta.url), poster);
   writeFileSync(new URL('../dist/plotter-art.js', import.meta.url),
     `export const plotter = ${JSON.stringify({ svg, stops, axis: [dx, dy] })};\n`);

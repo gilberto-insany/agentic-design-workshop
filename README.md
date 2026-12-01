@@ -6,4 +6,4 @@ Abra uma prévia local com `python3 -m http.server 8768 --directory dist` e aces
 
 - `dist/index.html` contém a página.
 - `dist/styles.css` e `dist/workshop.js` contêm os estilos e as interações.
-- `node illustration/build-plotter.mjs` atualiza a bancada isométrica e sua imagem estática. O kit incorporado usa a [licença MIT](illustration/vendor/LICENSE).
+- `node illustration/build-plotter.mjs` atualiza a bancada isométrica e sua imagem estática. A projeção usa o kit Anatomy e os sólidos usam Hairline. Os dois são licenciados sob MIT ([Anatomy](illustration/vendor/LICENSE) e [Hairline](illustration/vendor/hairline/LICENSE)).

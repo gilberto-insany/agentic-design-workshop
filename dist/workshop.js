@@ -10,9 +10,9 @@ function observe(element, callback) {
 
 function setupBench(bench) {
   const phases = [
-    ['Contexto', 'Crie uma landing page a partir deste briefing.', 'O agente lê o objetivo, o público e as referências do projeto.'],
-    ['Build', 'Gere os assets e implemente a estrutura responsiva.', 'O agente combina direção de arte, assets e código na primeira versão.'],
-    ['Revisão', 'Abra no navegador e refine hierarquia, contraste e estados.', 'Você confere a página e orienta os ajustes de acabamento.'],
+    ['Lendo o briefing', 'Crie uma landing page a partir deste briefing.', 'O agente lê o objetivo, o público e as referências do projeto.'],
+    ['Montando a primeira versão', 'Gere os assets e implemente a estrutura responsiva.', 'O agente combina direção de arte, assets e código na primeira versão.'],
+    ['Preparando a revisão', 'Abra no navegador e refine hierarquia, contraste e estados.', 'Você confere a página e orienta os ajustes de acabamento.'],
   ];
   const art = bench.querySelector('#bench-art');
   art.innerHTML = plotter.svg;
@@ -20,7 +20,6 @@ function setupBench(bench) {
   const prompt = bench.querySelector('[data-prompt-text]');
   const caption = bench.querySelector('[data-bench-caption]');
   const status = bench.querySelector('[data-build-status]');
-  const count = bench.querySelector('[data-build-count]');
   const tour = bench.querySelector('[data-bench-tour]');
   const buttons = Array.from(bench.querySelectorAll('[data-bench-step]'));
   const [axisX, axisY] = plotter.axis;
@@ -53,7 +52,6 @@ function setupBench(bench) {
     art.dataset.stage = String(phase);
     caption.textContent = description;
     status.textContent = label;
-    count.textContent = `0${phase + 1} / 03`;
     buttons.forEach((button, at) => button.setAttribute('aria-pressed', String(at === phase)));
     drawPrompt(command);
     if (motion.matches) {
@@ -230,9 +228,7 @@ function setupTicket(ticket) {
   const wheel = dial.querySelector('[data-dial-wheel]');
   const trail = dial.querySelector('[data-dial-trail]');
   const button = ticket.querySelector('[data-spin]');
-  const dialog = document.querySelector('[data-ticket-dialog]');
-  const cta = ticket.querySelector('[data-ticket-cta]');
-  const shades = [.23, .15, .09, .045];
+  const shades = [.14, .085, .045, .025];
   let angle = 0;
   let target = 0;
   let frame = 0;
@@ -329,12 +325,6 @@ function setupTicket(ticket) {
   }
   dial.addEventListener('pointerup', endDrag);
   dial.addEventListener('pointercancel', endDrag);
-  cta.addEventListener('click', event => {
-    if (typeof dialog.showModal !== 'function') return;
-    event.preventDefault();
-    dialog.showModal();
-  });
-  dialog.addEventListener('close', () => cta.focus({ preventScroll: true }));
   observe(ticket, inView => {
     if (!inView || introduced) return;
     introduced = true;
@@ -350,10 +340,3 @@ setupBench(document.querySelector('[data-bench]'));
 setupPlayer(document.querySelector('[data-player]'));
 setupCaseTabs();
 setupTicket(document.querySelector('[data-ticket]'));
-
-const strip = document.querySelector('.process-strip');
-const stripObserver = observe(strip, visible => {
-  if (!visible) return;
-  strip.classList.add('in-view');
-  stripObserver.disconnect();
-});
