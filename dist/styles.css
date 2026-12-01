@@ -122,9 +122,14 @@ button { font: inherit; }
 .case-final { background: linear-gradient(90deg, rgba(7,7,8,.97), rgba(7,7,8,.32)), #19191c url("./assets/hero.jpg") center / cover no-repeat; }
 .case-final .button { margin-top: 23px; }
 
-.speaker-content { display: grid; grid-template-columns: minmax(0, 45%) 1fr; gap: clamp(20px, 4vw, 60px); align-items: center; margin-top: 30px; }
-.speaker-content img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 29%; background: var(--surface); }
-.speaker-role { color: #a8311c; font-weight: 700; margin: 13px 0; }
+.speaker-list { margin-top: 30px; border-bottom: 1px solid #cacacd; }
+.speaker-profile { display: grid; grid-template-columns: clamp(70px, 12vw, 148px) minmax(0, 1fr); gap: clamp(14px, 3.4vw, 44px); align-items: start; padding: 24px 0; border-top: 1px solid #cacacd; }
+.speaker-portrait { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: center 33%; background: var(--surface); }
+.speaker-initials { display: grid; place-items: center; color: var(--accent); font: 700 clamp(1.45rem, 4vw, 3rem)/1 var(--mono); letter-spacing: -.09em; }
+.speaker-profile h3 { font-size: clamp(1.4rem, 3.15vw, 3.05rem); line-height: 1.04; letter-spacing: -.055em; }
+.speaker-role { color: #a8311c; font-weight: 700; margin: 7px 0 9px; }
+.speaker-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; font-size: .875rem; text-underline-offset: 4px; }
+.speaker-links a:hover { color: #a8311c; }
 .footer { background: var(--surface); border-top: 1px solid var(--line); }
 .footer .eyebrow { color: var(--accent); margin-bottom: 17px; }
 .footer h2 { font-size: clamp(2.2rem, 4vw, 4.5rem); }
@@ -135,8 +140,6 @@ button { font: inherit; }
   .layout { grid-template-columns: minmax(260px, 34%) minmax(0, 1fr); }
   .sidebar, .topbar { padding-inline: 23px; }
   .sidebar h1 { font-size: clamp(3.2rem, 7.3vw, 5rem); }
-  .speaker-content { grid-template-columns: 1fr; }
-  .speaker-content img { max-width: 300px; }
 }
 @media (max-width: 670px) {
   :root { --header: 60px; }
