@@ -136,7 +136,7 @@ const carriage = [
   dots([[8, -12, 81.4]], 'hi', 1.15),
 ];
 const [dx, dy] = iso.axisVector(projection, [1, 0, 0]);
-const light = !process.argv.includes('--dark');
+const light = process.argv.includes('--light');
 const poseFlag = process.argv.indexOf('--pose');
 const pose = poseFlag > -1 ? Math.max(0, Math.min(stops.length - 1, Number(process.argv[poseFlag + 1]) || 0)) : 0;
 const body = [
@@ -147,7 +147,7 @@ const body = [
   iso.groupSvg(carriage, { 'data-carriage': '', transform: iso.translateAlong(projection, [stops[pose], 0, 0]) }),
 ];
 const svg = iso.figureSvg({ width, height, body, standalone: light ? 'light' : 'dark', label: 'Bancada de plotagem isométrica. O cabeçote percorre três estações sobre uma prancha de design.' }).replace('</style>', `
-.iso[data-theme="dark"]{--anatomy-paper:#171719;--anatomy-hi:#8d8589;--anatomy-mid:#716a6e;--anatomy-lo:#514b50;--anatomy-faint:#343136;--anatomy-lit:#e9a38e;--anatomy-weight:.6px}
+.iso[data-theme="dark"]{--anatomy-paper:#101012;--anatomy-hi:#a09aa1;--anatomy-mid:#79747c;--anatomy-lo:#535057;--anatomy-faint:#343238;--anatomy-lit:#ff795f;--anatomy-weight:.6px}
 .iso[data-theme="light"]{--anatomy-paper:#f7f6f2;--anatomy-hi:#706558;--anatomy-mid:#84796e;--anatomy-lo:#a59b8f;--anatomy-faint:#c7bcad;--anatomy-lit:#b73d29;--anatomy-dot:#776c60;--anatomy-weight:.66px}
 .plotter-shell,.plotter-crease{stroke-linejoin:round;stroke-linecap:round;stroke-width:.7px}
 .plotter-shell{fill:var(--anatomy-paper);stroke:var(--anatomy-mid)}

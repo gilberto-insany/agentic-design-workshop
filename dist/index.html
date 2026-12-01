@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f7f3">
+  <meta name="theme-color" content="#09090a">
   <meta name="description" content="Workshop prático da Design Boost. Crie landing pages com agentes de IA, do briefing ao navegador. 20 de janeiro de 2027.">
   <title>Agentic Design · Workshop Design Boost</title>
   <link rel="icon" href="./assets/design.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/fonts/instrument-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./workshop.js"></script>
 </head>
@@ -75,6 +75,35 @@
         <a href="#cases">Cases</a>
         <a href="#palestrantes">Palestrantes</a>
       </nav>
+
+      <div class="handoff" data-handoff aria-hidden="true">
+        <svg viewBox="0 0 720 108" focusable="false">
+          <defs>
+            <pattern id="handoff-grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle class="handoff-grid" cx="8" cy="8" r="1"/></pattern>
+          </defs>
+          <rect width="720" height="108" fill="url(#handoff-grid)"/>
+          <path class="handoff-branches" d="M144 0v25q0 9 9 9h120 M390 0v24q0 13 13 13h317 M0 83h140 M592 48h58q12 0 12 12v48 M278 108V90q0-15 15-15h180"/>
+          <path class="handoff-track" id="handoff-track" d="M592 0v29q0 19-19 19H423q-15 0-15 13t-15 13H155q-15 0-15 15v15"/>
+          <rect class="handoff-terminal" x="589" y="-3" width="6" height="6"/>
+          <rect class="handoff-terminal" x="136" y="100" width="8" height="8"/>
+          <circle class="handoff-signal" r="4" opacity="0">
+            <animateMotion begin="indefinite" dur="1.55s"><mpath href="#handoff-track"/></animateMotion>
+            <animate attributeName="opacity" begin="indefinite" dur="1.55s" values="0;1;1;0" keyTimes="0;.1;.87;1"/>
+          </circle>
+          <circle class="handoff-signal" r="3" opacity="0" data-delay="0.14">
+            <animateMotion begin="indefinite" dur="1.55s"><mpath href="#handoff-track"/></animateMotion>
+            <animate attributeName="opacity" begin="indefinite" dur="1.55s" values="0;.75;.75;0" keyTimes="0;.1;.87;1"/>
+          </circle>
+          <circle class="handoff-signal" r="2" opacity="0" data-delay="0.28">
+            <animateMotion begin="indefinite" dur="1.55s"><mpath href="#handoff-track"/></animateMotion>
+            <animate attributeName="opacity" begin="indefinite" dur="1.55s" values="0;.5;.5;0" keyTimes="0;.1;.87;1"/>
+          </circle>
+          <circle class="handoff-arrival" cx="140" cy="104" r="5" opacity="0" data-delay="1.47">
+            <animate attributeName="r" begin="indefinite" dur=".48s" values="5;16"/>
+            <animate attributeName="opacity" begin="indefinite" dur=".48s" values=".8;0"/>
+          </circle>
+        </svg>
+      </div>
 
       <section class="section lesson" id="demonstracao" aria-labelledby="lesson-title">
         <div class="section-heading">

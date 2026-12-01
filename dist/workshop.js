@@ -341,6 +341,21 @@ setupPlayer(document.querySelector('[data-player]'));
 setupCaseTabs();
 setupTicket(document.querySelector('[data-ticket]'));
 
+const handoff = document.querySelector('[data-handoff]');
+const handoffAnimations = handoff.querySelectorAll('animate, animateMotion');
+if (!motion.matches && typeof handoffAnimations[0]?.beginElementAt === 'function') {
+  const handoffEntrance = observe(handoff, inView => {
+    if (!inView) return;
+    if (!motion.matches) {
+      handoffAnimations.forEach(animation => {
+        const delay = Number(animation.parentElement.dataset.delay ?? 0);
+        animation.beginElementAt(delay);
+      });
+    }
+    handoffEntrance.disconnect();
+  });
+}
+
 const closingNumber = document.querySelector('[data-closing-number]');
 const closingRoll = closingNumber.querySelector('.closing-roll');
 const closingType = closingRoll.querySelector('span');
