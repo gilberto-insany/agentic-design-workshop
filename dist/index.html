@@ -19,7 +19,7 @@
       <a href="#cases">Cases</a>
       <a href="#palestrantes">Palestrantes</a>
     </nav>
-    <a class="top-date" href="#topo">20 JAN 2027</a>
+    <a class="top-date" href="#inscricao">Ingresso <span>R$ 297</span></a>
   </header>
   <div class="layout">
     <aside class="sidebar" aria-label="Sobre o workshop">
@@ -32,26 +32,80 @@
         <p>13h às 17h30 · horário de Brasília</p>
       </div>
       <div class="sidebar-actions">
-        <a class="button button-primary" href="#programacao">Ver programação</a>
-        <a class="calendar" href="./agentic-design.ics" download="agentic-design.ics">Adicionar ao calendário</a>
+        <a class="button button-primary" href="#inscricao">Ver ingresso <span aria-hidden="true">↗</span></a>
+        <a class="calendar" href="#programacao">Ver programação</a>
       </div>
     </aside>
     <main class="content" id="conteudo">
       <section class="hero" aria-labelledby="hero-title">
-        <div class="hero-meta eyebrow"><span>Design <span aria-hidden="true">/</span> IA <span aria-hidden="true">/</span> código</span><span>Janeiro 2027</span></div>
-        <div class="hero-body">
-          <div class="hero-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div class="hero-copy">
-            <h2 id="hero-title">Crie com IA.<br>Assine o design.</h2>
-            <p>Aprenda a dirigir agentes em todas as etapas da criação, dos assets ao código, e refine o resultado no navegador.</p>
-          </div>
+        <div class="hero-meta eyebrow"><span><i class="signal"></i> Design com agentes</span><span>20 JAN 2027</span></div>
+        <div class="hero-copy">
+          <h2 id="hero-title">Crie com IA.<br>Assine o <em>design.</em></h2>
+          <p>Dirija agentes para criar uma página inteira, dos assets ao código. Revise o resultado no navegador e leve um processo que dá para repetir.</p>
         </div>
-        <div class="hero-footer eyebrow"><a href="#programacao">Explore o workshop <span aria-hidden="true">↓</span></a><span>Por Design Boost</span></div>
+
+        <figure class="build-bench" data-bench aria-labelledby="bench-title">
+          <div class="bench-bar eyebrow"><span><i class="signal"></i> Bancada de design</span><span class="bench-tools"><span>Fig. 01</span><button type="button" data-bench-tour aria-pressed="true" aria-label="Pausar animação da bancada">Pausar</button></span></div>
+          <div class="bench-stage">
+            <div class="bench-art" id="bench-art" data-stage="0"><img src="./assets/plotter.svg" alt="Bancada de plotagem isométrica" width="588" height="364"></div>
+            <div class="prompt-box">
+              <div class="prompt-bar eyebrow"><span><i></i><i></i><i></i></span> build.prompt</div>
+              <div class="prompt-code" aria-hidden="true"><span>›</span><span data-prompt-text>Crie uma landing page a partir deste briefing.</span><i class="typing-cursor"></i></div>
+              <div class="prompt-status"><span data-build-status>Contexto</span><span data-build-count>01 / 03</span></div>
+            </div>
+          </div>
+          <figcaption class="bench-caption">
+            <div>
+              <h3 id="bench-title">Uma página em três passes.</h3>
+              <p data-bench-caption>O agente lê o objetivo, o público e as referências do projeto.</p>
+            </div>
+            <div class="bench-steps" aria-label="Etapas da bancada">
+              <button type="button" data-bench-step="0" aria-pressed="true" aria-controls="bench-art">Contexto</button>
+              <button type="button" data-bench-step="1" aria-pressed="false" aria-controls="bench-art">Build</button>
+              <button type="button" data-bench-step="2" aria-pressed="false" aria-controls="bench-art">Revisão</button>
+            </div>
+          </figcaption>
+        </figure>
       </section>
 
-      <section class="section program light" id="programacao" aria-labelledby="program-title">
+      <div class="process-strip" aria-label="Etapas do workshop">
+        <span>Do briefing ao navegador</span>
+        <div class="process-track">
+          <div><span>Contexto</span><i></i><span>Direção de arte</span><i></i><span>Assets</span><i></i><span>Código</span><i></i><span>Revisão</span><i></i></div>
+          <div aria-hidden="true"><span>Contexto</span><i></i><span>Direção de arte</span><i></i><span>Assets</span><i></i><span>Código</span><i></i><span>Revisão</span><i></i></div>
+        </div>
+      </div>
+
+      <section class="section lesson dark" id="demonstracao" aria-labelledby="lesson-title">
+        <p class="eyebrow section-label">Demonstração <span></span></p>
+        <h2 id="lesson-title">Veja a página <em>tomar forma.</em></h2>
+        <p class="section-intro">Do primeiro comando à revisão no navegador. Assista à demonstração do fluxo que vamos praticar.</p>
+        <div class="player" data-player>
+          <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span data-player-title>Do prompt à página</span></div>
+          <div class="player-backdrop">
+            <div class="player-viewport" data-preview data-phase="0" aria-hidden="true">
+              <div class="player-editor"><span>briefing.md</span><i></i><i></i><i></i><i></i><i></i></div>
+              <div class="player-page">
+                <div class="player-page-bar"><b></b><i></i><i></i></div>
+                <div class="player-page-hero"><div><span>DESIGN BOOST</span><b>Agentic<br>Design.</b><i></i></div><div class="player-page-art"></div></div>
+                <div class="player-page-blocks"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <button class="player-overlay" type="button" data-play aria-label="Reproduzir demonstração"><span aria-hidden="true">▶</span></button>
+          </div>
+          <div class="player-controls">
+            <button type="button" class="player-button" data-play-toggle aria-label="Reproduzir demonstração"><span aria-hidden="true">▶</span></button>
+            <span data-player-time aria-hidden="true">0:00</span>
+            <input aria-label="Progresso da demonstração" type="range" min="0" max="15" value="0" step="0.1" data-player-progress>
+            <span aria-hidden="true">0:15</span>
+          </div>
+          <p class="player-caption" data-player-caption>Briefing · Defina público, objetivo e referências.</p>
+        </div>
+      </section>
+
+      <section class="section program dark" id="programacao" aria-labelledby="program-title">
         <p class="eyebrow section-label">Programação <span></span></p>
-        <h2 id="program-title">Uma tarde.<br>Do briefing à entrega.</h2>
+        <h2 id="program-title">Uma tarde.<br>Do briefing à <em>entrega.</em></h2>
         <p class="section-intro">Comece 2027 construindo uma landing page e leve um processo que você pode repetir no próximo projeto.</p>
         <div class="agenda">
           <article class="agenda-row small-row">
@@ -97,7 +151,7 @@
       <section class="section cases dark" id="cases" aria-labelledby="cases-title">
         <p class="eyebrow section-label">Cases <span></span></p>
         <h2 id="cases-title">Veja o processo em ação.</h2>
-        <p class="section-intro">Explore a página do workshop em três etapas, do rascunho à interface final.</p>
+        <p class="section-intro">Explore a landing do workshop por dentro e conheça o Grotesk, projeto do palestrante Breno Guerra.</p>
         <div class="case-browser">
           <div class="browser-bar"><span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Agentic Design / Design Boost</span></div>
           <div class="case-tabs" role="tablist" aria-label="Etapas do case">
@@ -110,7 +164,7 @@
             <h3>Uma página para quem quer entregar de ponta a ponta.</h3>
             <dl class="case-notes">
               <div><dt>Público</dt><dd>Designers e agências.</dd></div>
-              <div><dt>Ação principal</dt><dd>Entender o que será construído e consultar a programação.</dd></div>
+              <div><dt>Ação principal</dt><dd>Entender o que será construído e consultar a programação e o ingresso.</dd></div>
               <div><dt>Direção visual</dt><dd>Tipografia de impacto, contraste entre carvão e branco e coral da Design Boost.</dd></div>
             </dl>
           </div>
@@ -126,6 +180,11 @@
             </div>
           </div>
         </div>
+        <a class="case-related" href="https://grotesk.brenoguerradesign.com.br/" target="_blank" rel="noopener noreferrer">
+          <span class="case-terminal" aria-hidden="true"><b>›_</b><i></i><i></i><i></i></span>
+          <span><span class="eyebrow">Projeto de Breno Guerra</span><strong>Grotesk</strong><span>Terminal de IA para trabalhar com agentes de design.</span></span>
+          <span class="case-arrow" aria-hidden="true">↗</span>
+        </a>
       </section>
 
       <section class="section speakers light" id="palestrantes" aria-labelledby="speakers-title">
@@ -154,14 +213,46 @@
         </div>
       </section>
 
-      <footer class="section footer dark">
-        <div>
-          <p class="eyebrow">20 de janeiro de 2027 · 13h às 17h30</p>
-          <h2>Seu primeiro projeto de 2027 começa aqui.</h2>
+      <footer class="section footer dark" id="inscricao" aria-labelledby="ticket-title">
+        <p class="eyebrow section-label">Ingresso <span></span></p>
+        <h2 id="ticket-title">Dê um giro de <em>180°</em><br> na sua carreira.</h2>
+        <p class="section-intro">Aprenda a levar suas decisões de design até uma página que funciona.</p>
+        <div class="ticket" data-ticket>
+          <div class="ticket-main">
+            <div class="ticket-label eyebrow"><span>Design Boost</span><span>20 JAN 2027</span></div>
+            <div class="ticket-info">
+              <p class="ticket-name">Agentic<br>Design.</p>
+              <p class="ticket-price"><small>R$</small> 297</p>
+              <a class="button button-primary" href="#inscricao-status" data-ticket-cta>Quero participar <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="ticket-stub">
+            <span class="ticket-index eyebrow">13H – 17H30 <span>· BRT</span></span>
+            <div class="ticket-dial-frame">
+              <svg class="ticket-dial" viewBox="0 0 280 280" aria-hidden="true">
+                <defs><linearGradient id="dial-sheen" x2="1" y2="1"><stop stop-color="#29201e"/><stop offset="1" stop-color="#09090a"/></linearGradient></defs>
+                <circle cx="140" cy="140" r="131" fill="url(#dial-sheen)" stroke="#4e3a35" />
+                <circle cx="140" cy="140" r="108" fill="#0e0d0f" stroke="#44332f" />
+                <circle cx="140" cy="140" r="83" fill="none" stroke="#342925" />
+                <g data-dial-trail></g><g data-dial-wheel></g>
+                <circle cx="140" cy="140" r="55" fill="#0c0b0d" stroke="#382823" />
+                <text x="140" y="151" text-anchor="middle">180°</text>
+              </svg>
+              <span class="dial-marker" aria-hidden="true"></span>
+            </div>
+            <button type="button" class="ticket-spin" data-spin>Girar 180° <span aria-hidden="true">↻</span></button>
+          </div>
         </div>
-        <a class="button button-primary" href="./agentic-design.ics" download="agentic-design.ics">Adicionar ao calendário</a>
-        <p class="footer-brand">Um workshop da Design Boost.</p>
+        <p class="ticket-status" id="inscricao-status">Inscrições em breve.</p>
+        <div class="footer-end"><span>Um workshop da Design Boost.</span><a class="calendar" href="./agentic-design.ics" download="agentic-design.ics">Adicionar ao calendário</a></div>
       </footer>
+
+      <dialog class="ticket-dialog" data-ticket-dialog aria-labelledby="dialog-title">
+        <div class="dialog-head"><p class="eyebrow">Design Boost · 20 JAN 2027</p><form method="dialog"><button value="fechar" aria-label="Fechar">×</button></form></div>
+        <h2 id="dialog-title">Inscrições em breve.</h2>
+        <p>Ingresso de R$ 297. O workshop acontece das 13h às 17h30, no horário de Brasília.</p>
+        <a class="button button-primary" href="./agentic-design.ics" download="agentic-design.ics">Adicionar ao calendário</a>
+      </dialog>
     </main>
   </div>
 </body>
